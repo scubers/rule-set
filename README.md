@@ -49,8 +49,8 @@ RULE-SET,https://raw.githubusercontent.com/scubers/rule-set/main/shadowrocket/cl
 
 [home-xray.json](v2rayn/home-xray.json) 可导入 v2rayN 7.24.4 的路由规则编辑器。它包含 Claude 专线、OpenAI、广告拦截、国内和内网直连，以及普通代理流量。OpenAI 沿用默认代理。若要与 Shadowrocket 的美国策略一致，可在导入后把 OpenAI 的出站改成自己的美国节点。
 
-1. 先导入或选定你的 Claude 日本固定节点，把备注设为 `Claude Japan fixed`。默认节点用平时的普通代理节点。v2rayN 找不到指定备注时会回落到默认代理。
+1. 先导入 Claude 日本固定节点，并将独立节点的备注设为 `Claude Japan fixed`。如果节点来自订阅，右键选「克隆所选」，再把克隆移到「移至订阅分组 → 所有」，最后给克隆改备注。直接改订阅节点的备注会在刷新时被还原，v2rayN 找不到备注就会回落到普通代理。节点参数变更时，更新独立副本并保持该备注唯一。
 2. 在「设置 → 路由设置」新建方案，在规则编辑器里从文件导入 JSON，保持文件顺序，给该方案的 Xray 域名策略选 `IPOnDemand`。沿用客户端的 DNS 设置。
-3. 选用 Xray 内核，再启用新方案。分别核对普通代理和 Claude 的出口，测试 `claude.ai`、`hcaptcha.com`、`challenges.cloudflare.com` 以及直连域名。若 Xray 提示缺少分类，更新上文的 GeoSite 和 GeoIP 规则库。
+3. 选用 Xray 内核，设平时的普通代理节点为默认节点，再启用新方案。可通过客户端本地代理访问 `https://claude.ai/cdn-cgi/trace` 和 `https://www.cloudflare.com/cdn-cgi/trace`，比较 `ip`、`loc` 并核对直连域名。若 Xray 提示缺少分类，更新上文的 GeoSite 和 GeoIP 规则库。
 
 Claude 或 OpenAI 的独立列表有改动时，同步更新对应的 v2rayN 规则。Claude 分类、登录验证域名或入站网段有改动时，一并核对 PassWall2 模板。
