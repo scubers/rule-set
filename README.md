@@ -1,6 +1,6 @@
 # rule-set
 
-适用于 Shadowrocket 的分流规则。
+家庭网络使用的分流规则，支持 Shadowrocket、PassWall2 和 v2rayN（Xray）。
 
 ## OpenAI
 
@@ -38,3 +38,19 @@ RULE-SET,https://raw.githubusercontent.com/scubers/rule-set/main/shadowrocket/cl
 在「首页 → 全局路由 → 场景设置」将家庭 Wi‑Fi 绑定通用版，将默认场景和已有的蜂窝场景绑定外出版。保存后将全局路由选为「场景」。外出版需要已有的 `WIREGUARD-HOME` 节点或策略组。
 
 共用配置只改 `extended-general.conf`，然后在仓库根目录运行 `python3 shadowrocket/generate-outside.py` 更新外出版。用 `python3 shadowrocket/generate-outside.py --check` 检查两份是否同步。维护外出专用的回家规则和旁路设置时，在生成器中修改。更新底层配置后，核对它的 `skip-proxy` 和 `tun-excluded-routes` 是否有变化。
+
+## PassWall2
+
+[shunt.uci](passwall2/shunt.uci) 记录 Xray 分流规则、顺序和出口绑定。按文件顺序在 LuCI 建立或核对分流规则，再配置 `rulenode`。两个 `REPLACE_*` 对应自己的默认节点和 Claude 固定日本节点。用自用域名替换 `direct.example.invalid`，并补齐自己需要的代理例外。
+
+将 PassWall2 的全局节点选为 `rulenode`。规则库使用 [GeoSite](https://github.com/Loyalsoldier/v2ray-rules-dat) 和 [GeoIP](https://github.com/Loyalsoldier/geoip)。启用前核对两条节点绑定和规则顺序。此文件只含分流段，直接覆盖 `/etc/config/passwall2` 会丢失订阅、节点、DNS 和访问控制设置。
+
+## v2rayN
+
+[home-xray.json](v2rayn/home-xray.json) 可导入 v2rayN 7.24.4 的路由规则编辑器。它包含 Claude 专线、OpenAI、广告拦截、国内和内网直连，以及普通代理流量。OpenAI 沿用默认代理。若要与 Shadowrocket 的美国策略一致，可在导入后把 OpenAI 的出站改成自己的美国节点。
+
+1. 先导入或选定你的 Claude 日本固定节点，把备注设为 `Claude Japan fixed`。默认节点用平时的普通代理节点。v2rayN 找不到指定备注时会回落到默认代理。
+2. 在「设置 → 路由设置」新建方案，在规则编辑器里从文件导入 JSON，保持文件顺序，给该方案的 Xray 域名策略选 `IPOnDemand`。沿用客户端的 DNS 设置。
+3. 选用 Xray 内核，再启用新方案。分别核对普通代理和 Claude 的出口，测试 `claude.ai`、`hcaptcha.com`、`challenges.cloudflare.com` 以及直连域名。若 Xray 提示缺少分类，更新上文的 GeoSite 和 GeoIP 规则库。
+
+Claude 或 OpenAI 的独立列表有改动时，同步更新对应的 v2rayN 规则。Claude 分类、登录验证域名或入站网段有改动时，一并核对 PassWall2 模板。

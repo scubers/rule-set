@@ -1,0 +1,99 @@
+# PassWall2 Xray 分流模板。按以下顺序建立或比对分流规则。
+# 家庭自用域名另填，两个 REPLACE_* 值换成路由器上的节点 section ID。
+
+config shunt_rules 'direct'
+	option remarks 'direct'
+	option network 'tcp,udp'
+	option domain_list 'direct.example.invalid'
+
+config shunt_rules 'AdBlock'
+	option remarks '广告拦截'
+	option network 'tcp,udp'
+	option domain_list 'geosite:category-ads-all'
+
+config shunt_rules 'ClaudeJP'
+	option remarks 'Claude-Japan'
+	option domain_list 'geosite:anthropic
+domain:anthropic.com
+domain:claude.ai
+domain:claude.com
+domain:clau.de
+domain:claudemcpclient.com
+domain:claudemcpcontent.com
+domain:claudeusercontent.com
+full:servd-anthropic-website.b-cdn.net
+full:anthropic.com.cdn.cloudflare.net
+full:anthropic.auth0.com
+full:anthropic-com.ghost.io
+full:http-intake.logs.us5.datadoghq.com
+full:browser-intake-us5-datadoghq.com
+full:o1158394.ingest.us.sentry.io
+domain:hcaptcha.com
+full:challenges.cloudflare.com'
+	option ip_list '160.79.104.0/23
+153.61.224.0/22
+2607:6bc0::/48'
+
+config shunt_rules 'AI'
+	option remarks 'AI Community'
+	option network 'tcp,udp'
+	option domain_list 'geosite:category-ai-!cn'
+
+config shunt_rules 'YouTube'
+	option remarks 'YouTube Community'
+	option network 'tcp,udp'
+	option domain_list 'geosite:youtube'
+
+config shunt_rules 'Netflix'
+	option remarks 'Netflix Community'
+	option network 'tcp,udp'
+	option domain_list 'geosite:netflix'
+
+config shunt_rules 'Proxy'
+	option remarks 'Proxy'
+	option network 'tcp,udp'
+	option domain_list 'github.com
+openai.com
+chatgpt.com'
+
+config shunt_rules 'China'
+	option remarks '国内直连'
+	option network 'tcp,udp'
+	option domain_list 'geosite:cn
+tailscale.com
+tailscale.io'
+	option ip_list 'geoip:cn'
+
+config shunt_rules 'PrivateIP'
+	option remarks '内网直连'
+	option network 'tcp,udp'
+	option ip_list '10.0.0.0/8
+127.0.0.0/8
+198.51.100.0/24
+192.0.0.0/24
+169.254.0.0/16
+224.0.0.0/3
+192.168.0.0/16
+192.88.99.0/24
+100.64.0.0/10
+172.16.0.0/12
+0.0.0.0/8
+192.0.2.0/24
+203.0.113.0/24'
+
+config nodes 'rulenode'
+	option remarks 'rulenode'
+	option type 'Xray'
+	option protocol '_shunt'
+	option domainStrategy 'IPOnDemand'
+	option domainMatcher 'hybrid'
+	option default_node 'REPLACE_WITH_DEFAULT_NODE_ID'
+	option direct '_direct'
+	option AdBlock '_blackhole'
+	option ClaudeJP 'REPLACE_WITH_CLAUDE_NODE_ID'
+	option AI '_default'
+	option YouTube '_default'
+	option Netflix '_default'
+	option Proxy '_default'
+	option China '_direct'
+	option PrivateIP '_direct'
