@@ -32,12 +32,12 @@ RULE-SET,https://raw.githubusercontent.com/scubers/rule-set/main/shadowrocket/cl
 
 | 场景 | 配置 | 家庭网络 |
 |---|---|---|
-| 家庭 Wi‑Fi | [extended-general.conf](shadowrocket/extended-general.conf) | `router.com` 和 `nas.com` 直连 |
-| 默认、蜂窝 | [extended-outside.conf](shadowrocket/extended-outside.conf) | `router.com`、`nas.com` 和 `192.168.18.0/24` 通过 `WIREGUARD-HOME` |
+| 家庭 Wi‑Fi | [extended-home.conf](shadowrocket/extended-home.conf) | `jr-router.com` 和 `jr-nas.com` 直连 |
+| 默认、蜂窝 | [extended-outside.conf](shadowrocket/extended-outside.conf) | `jr-router.com`、`jr-nas.com` 和 `192.168.18.0/24` 通过 `WIREGUARD-HOME` |
 
-在「首页 → 全局路由 → 场景设置」将家庭 Wi‑Fi 绑定通用版，将默认场景和已有的蜂窝场景绑定外出版。保存后将全局路由选为「场景」。外出版需要已有的 `WIREGUARD-HOME` 节点或策略组。
+在「首页 → 全局路由 → 场景设置」将家庭 Wi‑Fi 绑定家庭版，将默认场景和已有的蜂窝场景绑定外出版。保存后将全局路由选为「场景」。外出版需要已有的 `WIREGUARD-HOME` 节点或策略组。
 
-共用配置只改 `extended-general.conf`，然后在仓库根目录运行 `python3 shadowrocket/generate-outside.py` 更新外出版。用 `python3 shadowrocket/generate-outside.py --check` 检查两份是否同步。维护外出专用的回家规则和旁路设置时，在生成器中修改。更新底层配置后，核对它的 `skip-proxy` 和 `tun-excluded-routes` 是否有变化。
+共用配置只改 `extended-home.conf`，然后在仓库根目录运行 `python3 shadowrocket/generate-outside.py` 更新外出版。用 `python3 shadowrocket/generate-outside.py --check` 检查两份是否同步。维护外出专用的回家规则和旁路设置时，在生成器中修改。更新底层配置后，核对它的 `skip-proxy` 和 `tun-excluded-routes` 是否有变化。
 
 ## PassWall2
 
@@ -49,7 +49,7 @@ RULE-SET,https://raw.githubusercontent.com/scubers/rule-set/main/shadowrocket/cl
 
 ### 完整 Shadowrocket General
 
-在装有小火箭的 Mac 上运行 `uv run v2rayn/generate-general.py`。入口是 `shadowrocket/extended-general.conf`。生成器展开固定版本的 `lazy_group.conf` 和远程规则，读取小火箭的国家与 ASN 数据。结果写到 `v2rayn/generated/`。
+在装有小火箭的 Mac 上运行 `uv run v2rayn/generate-general.py`。入口是 `shadowrocket/extended-home.conf`。生成器展开固定版本的 `lazy_group.conf` 和远程规则，读取小火箭的国家与 ASN 数据。结果写到 `v2rayn/generated/`。
 
 - `general-xray.json` 导入 v2rayN 路由编辑器，使用 Xray 和 `IPIfNonMatch`。普通节点作为 Xray 默认出口，独立节点备注使用 `Claude Japan fixed` 和 `OpenAI US fixed`。其它手选组按 General 的首选项映射，也可通过 `--bindings` 提供策略名到 v2rayN 出口的 JSON。
 - `general-dns.json` 是 v2rayN 的 `SimpleDNSItem` 设置片段。它包含直连系统 DNS、代理 DoH 和家庭 hosts。

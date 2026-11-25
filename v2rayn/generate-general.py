@@ -130,7 +130,7 @@ def settings(lines):
 
 
 def generate(geo_dir, output, overrides):
-    general_path = SHADOWROCKET / "extended-general.conf"
+    general_path = SHADOWROCKET / "extended-home.conf"
     general = sections(general_path.read_text(encoding="utf-8"))
     includes = [item.split("=", 1)[1].strip() for item in general["general"]
                 if item.partition("=")[0].strip() == "include"]
@@ -228,7 +228,7 @@ def generate(geo_dir, output, overrides):
     save(output / "general-xray.json", rules)
     save(output / "general-dns.json", dns)
     save(output / "general-report.json", {
-        "entry": "shadowrocket/extended-general.conf",
+        "entry": "shadowrocket/extended-home.conf",
         "lazy_group": {"url": LAZY, "sha256": hashlib.sha256(lazy_text.encode()).hexdigest()},
         "rule_sets": [
             {"source": path, "sha256": hashlib.sha256(text.encode()).hexdigest()}
