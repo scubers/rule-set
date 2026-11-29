@@ -42,6 +42,11 @@ def main():
 
     outside = replace_line(general, '[General]\n', '[General]\n# 由 generate-outside.py 生成。\n')
     outside = replace_line(outside, BASE_INCLUDE, BASE_INCLUDE + OUTSIDE_BYPASS)
+    outside = replace_line(
+        outside,
+        '[Proxy Group]\n',
+        '[Proxy Group]\nWIREGUARD-HOME = select,WG-Main,WG-Second\n',
+    )
     outside = replace_line(outside, 'DOMAIN-SUFFIX,jr-router.com,DIRECT\n', 'DOMAIN-SUFFIX,jr-router.com,WIREGUARD-HOME\n')
     outside = replace_line(
         outside,
