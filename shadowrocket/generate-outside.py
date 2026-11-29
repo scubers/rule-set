@@ -45,7 +45,7 @@ def main():
     outside = replace_line(
         outside,
         '[Proxy Group]\n',
-        '[Proxy Group]\nWIREGUARD-HOME = select,WG-Main,WG-Second\n',
+        '[Proxy Group]\nWIREGUARD-HOME = select,policy-regex-filter=^[Ww][Gg]-\n',
     )
     outside = replace_line(outside, 'DOMAIN-SUFFIX,jr-router.com,DIRECT\n', 'DOMAIN-SUFFIX,jr-router.com,WIREGUARD-HOME\n')
     outside = replace_line(
