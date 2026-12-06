@@ -1,6 +1,5 @@
 import argparse
 import re
-from ipaddress import ip_network
 from pathlib import Path
 
 
@@ -12,15 +11,11 @@ OTHER_LAN_RANGES = (
     '192.168.0.0/20,192.168.16.0/23,192.168.19.0/24,192.168.20.0/22,'
     '192.168.24.0/21,192.168.32.0/19,192.168.64.0/18,192.168.128.0/17'
 )
-WIREGUARD_SUBNET = ip_network('10.7.0.0/24')
-OTHER_PRIVATE_10 = ','.join(
-    str(network) for network in sorted(ip_network('10.0.0.0/8').address_exclude(WIREGUARD_SUBNET))
-)
 OUTSIDE_BYPASS = (
     '\n# 外出时让家庭网段进入规则匹配，其余地址沿用底层配置的旁路范围。\n'
-    f'skip-proxy = {OTHER_LAN_RANGES},{OTHER_PRIVATE_10},172.16.0.0/12,localhost,*.local,'
+    f'skip-proxy = {OTHER_LAN_RANGES},10.0.0.0/8,172.16.0.0/12,localhost,*.local,'
     'captive.apple.com,*.ccb.com,*.abchina.com.cn,*.psbc.com,www.baidu.com,www.163.com\n'
-    f'tun-excluded-routes = {OTHER_PRIVATE_10},127.0.0.0/8,169.254.0.0/16,172.16.0.0/12,'
+    'tun-excluded-routes = 10.0.0.0/8,127.0.0.0/8,169.254.0.0/16,172.16.0.0/12,'
     f'192.0.0.0/24,192.0.2.0/24,192.88.99.0/24,{OTHER_LAN_RANGES},'
     '198.51.100.0/24,203.0.113.0/24,224.0.0.0/4,255.255.255.255/32,239.255.255.250/32,ff02::fb/128\n'
 )
@@ -56,8 +51,7 @@ def main():
     outside = replace_line(
         outside,
         'DOMAIN-SUFFIX,jr-nas.com,DIRECT\n',
-        'DOMAIN-SUFFIX,jr-nas.com,WIREGUARD-HOME\nIP-CIDR,192.168.18.0/24,WIREGUARD-HOME,no-resolve\n'
-        f'IP-CIDR,{WIREGUARD_SUBNET},WIREGUARD-HOME,no-resolve\n',
+        'DOMAIN-SUFFIX,jr-nas.com,WIREGUARD-HOME\nIP-CIDR,192.168.18.0/24,WIREGUARD-HOME,no-resolve\n',
     )
 
     output = CONFIG_DIR / 'extended-outside.conf'
