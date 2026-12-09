@@ -2,15 +2,16 @@
 
 家庭网络使用的分流规则，支持 Shadowrocket 和 PassWall2。
 
-## OpenAI
+## 通用 AI（OpenAI、Gemini、Antigravity）
 
-在现有配置的 `[Rule]` 里加入以下一行，按需把 `PROXY` 换成你的策略组名称。
+家庭版和外出版将两份清单交给同一个「通用 AI」策略组，首选 America。自定义配置可引用：
 
 ```ini
-RULE-SET,https://raw.githubusercontent.com/scubers/rule-set/main/shadowrocket/openai.list,PROXY
+RULE-SET,https://raw.githubusercontent.com/scubers/rule-set/main/shadowrocket/openai.list,通用 AI
+RULE-SET,https://raw.githubusercontent.com/scubers/rule-set/main/shadowrocket/google-ai.list,通用 AI
 ```
 
-放在通用 AI、代理、GEOIP 和 FINAL 之前。首页「全局路由」选择「配置」。
+两条规则放在 Claude 专属规则之后、普通代理和兜底之前。Google 清单覆盖 Gemini 网页、AI Studio、开发者 API、Code Assist 和 Antigravity 的指定域名。PassWall2 模板在 `AI` 段保留社区 AI 分类，并补齐两份清单的域名和关键字，出口沿用路由器默认节点。
 
 包含 ChatGPT、Codex、API、Sora 及登录验证域名。核心域名参考 [OpenAI 网络建议](https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps)，动态 CDN 使用关键字规则，共享服务仅保留精确主机名。
 

@@ -35,9 +35,45 @@ full:challenges.cloudflare.com'
 2607:6bc0::/48'
 
 config shunt_rules 'AI'
-	option remarks 'AI Community'
+	option remarks '通用 AI'
 	option network 'tcp,udp'
-	option domain_list 'geosite:category-ai-!cn'
+	option domain_list 'geosite:category-ai-!cn
+domain:chat.com
+domain:chatgpt.com
+domain:livekit.cloud
+domain:oaistatic.com
+domain:oaistatsig.com
+domain:oaiusercontent.com
+domain:openai.com
+domain:openai.com.cdn.cloudflare.net
+domain:openaiapi-site.azureedge.net
+domain:openaicom.imgix.net
+domain:sora.com
+full:api.statsig.com
+full:api-iam.intercom.io
+full:cdn.auth0.com
+full:cdn.openaimerge.com
+full:client-api.arkoselabs.com
+full:o33249.ingest.sentry.io
+full:openai-api.arkoselabs.com
+full:openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net
+full:openaicomproductionae4b.blob.core.windows.net
+full:production-openaicom-storage.azureedge.net
+keyword:openaiapi
+keyword:openaicom
+domain:antigravity.google
+domain:antigravity-unleash.goog
+full:antigravity-pa.googleapis.com
+full:antigravity.googleapis.com
+full:cloudcode-pa.googleapis.com
+full:daily-cloudcode-pa.googleapis.com
+domain:gemini.google.com
+domain:gemini.google
+domain:gemini.gstatic.com
+full:geminiweb-pa.clients.google.com
+full:geminiweb-pa.clients6.google.com
+full:aistudio.google.com
+full:generativelanguage.googleapis.com'
 
 config shunt_rules 'YouTube'
 	option remarks 'YouTube Community'
